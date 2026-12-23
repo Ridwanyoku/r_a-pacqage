@@ -8,16 +8,19 @@
     WINDOW *gameWindow;
     int maxY, maxX;
     int areaMaxY, areaMaxX;
+    int direction = 1;
 
-    int plY, plX;
-
+    // inisiasi player
+    int plStatus = 1, plY, plX;
     int bulletStatus = 0, bulletY, bulletX;
 
-    int eneHP = 5, eneStatus = 1, eneX = 2, eneY = 12;
+    // inisiasi enemy
+    int eneStep = 0, eneHP = 5, eneStatus = 1, eneX = 6, eneY = 12;
+    int eneBulletStatus = 0, eneBulletX, eneBulletY;
     
     int bossY, bossX;
     int histX[10], histY[10];
-    int nextY = 48, nextX = 32;
+    int nextY =24, nextX = 30;
 
     // inisiasi variabel dan game logic
     initscr();
@@ -81,7 +84,7 @@
       plY = nextY;
 
       //=====================================================
-      // kontrol bullet
+      // kontrol player bullet
       if ((ch == 'J' || ch == 'j') && !bulletStatus) {
         bulletY = plY - 1, bulletX = plX + 2;
         bulletStatus = 1;
@@ -100,6 +103,7 @@
         if (bulletY == eneY && (bulletX >= eneX && bulletX <= eneX + 4)) {
           eneHP--;
           bulletStatus = 0;
+          napms(100);
         }
 
         if (eneHP == 0){
@@ -107,12 +111,36 @@
         }
       }
       
+      if (eneBulletStatus && plStatus) {
+        if (eneBulletY == plY && (eneBulletX >= plX && eneBulletX <= plX + 4)) {
+          plStatus = 0;
+          bulletStatus = 0;
+        }
+      }
+
+      
 
       // =============
       // enemy movement
-      if (eneX + 6 < areaMaxX){
-        if (eneStatus) {
-          eneX++;
+      if (eneStep == 48) {
+        eneStep = 0;
+        direction = direction * -1;
+      }
+
+      if (eneStatus) {
+          eneStep++;
+          eneX = eneX + direction;
+      }
+
+      if (eneBulletStatus == 0) {
+        eneBulletY = eneY + 1, eneBulletX = eneX + 2;
+        eneBulletStatus = 1;
+      }
+      
+      if (eneBulletStatus) {
+        eneBulletY++;
+        if (eneBulletY > areaMaxY) {
+          eneBulletStatus = 0;
         }
       }
 
@@ -129,18 +157,31 @@
         //=====================================================
       
         // Gambar player
-        mvwprintw(gameWindow, plY, plX, "%s", "I[o]I");
-        
-        // print bullet
-        if (bulletStatus) {
-          mvwprintw(gameWindow, bulletY, bulletX, "%s", "@");
+        if (plStatus) {
+          mvwprintw(gameWindow, plY, plX, "%s", "I[o]I");
+        } else {
+          mvwprintw(gameWindow, 16, 24, "%s", "GAME OVER");
+          box(gameWindow, 0, 0);
+          wrefresh(gameWindow);
+          napms(2000);
+          break;
         }
+        
         
         // gambar enemy
         if (eneStatus) {
           mvwprintw(gameWindow, eneY, eneX, "%s", "(v:v)");
         }
         
+        // print bullet
+        if (bulletStatus) {
+          mvwprintw(gameWindow, bulletY, bulletX, "%s", "@");
+        }
+        
+        if (eneBulletStatus) {
+          mvwprintw(gameWindow, eneBulletY, eneBulletX, "%s", "$");
+        }
+
         // gambar area
         box(gameWindow, 0, 0);
         // gambar boss
