@@ -17,6 +17,13 @@
     // inisiasi enemy
     int eneStep = 0, eneHP = 5, eneStatus = 1, eneX = 6, eneY = 12;
     int eneBulletStatus = 0, eneBulletX, eneBulletY;
+
+  // int eneStatus[NUM_ENEMIES] = {1, 1, 1, 1};
+  // int eneHP[NUM_ENEMIES]     = {5, 5, 5, 5};
+  // int eneX[NUM_ENEMIES]      = {5, 19, 33, 47};
+  // int eneY[NUM_ENEMIES]      = {10, 10, 10, 10};
+  // int eneStep[NUM_ENEMIES]   = {0, 0, 0, 0};
+  // int eneDir[NUM_ENEMIES]    = {1, 1, 1, 1};
     
     int bossY, bossX;
     int histX[10], histY[10];
@@ -145,22 +152,13 @@
       }
 
 
-      // if (plX == buahX && plY == buahY) {
-        //   histX[numTail] = buahX;
-        //   histY[numTail] = buahY;
-        //   numTail++;
-        //   buahX = (int)(rand() % areaMaxX);
-        //   buahY = (int)(rand() % areaMaxY);
-        // }
-        //=====================================================
-        
-        //=====================================================
-      
+
+      // =======================================================
         // Gambar player
         if (plStatus) {
           mvwprintw(gameWindow, plY, plX, "%s", "I[o]I");
         } else {
-          mvwprintw(gameWindow, 16, 24, "%s", "GAME OVER");
+          mvwprintw(gameWindow, 16, 28, "%s", "GAME OVER");
           box(gameWindow, 0, 0);
           wrefresh(gameWindow);
           napms(2000);
@@ -171,6 +169,12 @@
         // gambar enemy
         if (eneStatus) {
           mvwprintw(gameWindow, eneY, eneX, "%s", "(v:v)");
+        } else {
+          mvwprintw(gameWindow, 16, 30, "%s", "YOU WIN");
+          box(gameWindow, 0, 0);
+          wrefresh(gameWindow);
+          napms(2000);
+          break;
         }
         
         // print bullet
