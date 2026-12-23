@@ -132,7 +132,7 @@
           eneX = eneX + direction;
       }
 
-      if (eneBulletStatus == 0) {
+      if (!eneBulletStatus) {
         eneBulletY = eneY + 1, eneBulletX = eneX + 2;
         eneBulletStatus = 1;
       }
